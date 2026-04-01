@@ -1,0 +1,86 @@
+---
+title: "HW6_CSchuler"
+output: html_document
+date: "2026-03-30"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r library setup}
+
+library(maps)
+library(mapdata)
+library(ggplot2)
+library(ggrepel)
+library(cowplot)
+library(dplyr)
+library(tidyr)
+
+```
+
+
+```{r 2 load data}
+
+#2
+
+load("G:/My Drive/Personal/Grad Program/DSC 502 - Data Visualization for EDA/R Scripts./house_prices.rda")
+
+```
+
+
+```{r 2a line plots}
+
+#2a
+
+house_prices$year_num <- as.numeric(format(as.Date(house_prices$date), "%Y"))
+
+ggplot(house_prices, aes(x = year_num, y = house_price_index)) +
+  geom_line() +
+  facet_wrap(~ state) +
+  scale_x_continuous(
+    breaks = c(1980, 2000, 2020),
+    labels = c("'80", "'00", "'20"),
+    limits = c(1980, 2020)
+  ) +
+  labs(x=NULL)
+
+```
+
+
+```{r 2b }
+
+#2b
+
+house_reshaped <- house_prices %>%
+  gather(measure, value, -date, -state, -house_price_perc, -year_num)
+
+```
+
+
+```{r 2c}
+
+#2c
+
+house_reshaped$year_num <- as.numeric(format(as.Date(house_reshaped$date), "%Y"))
+
+ggplot(house_reshaped, aes(x = year_num, y = value, color=measure)) +
+  geom_line() +
+  facet_wrap(~ state) +
+  scale_x_continuous(
+    breaks = c(1980, 2000, 2020),
+    labels = c("'80", "'00", "'20"),
+    limits = c(1980, 2020)
+  ) +
+  labs(x=NULL)
+
+#This is not really a good graph since the scales are so different for the house_price_index (around 30 - 300) and unemploy_perc (0-10%). This makes the unemploy_perc look like a straight or flat line compared to the house_price_index. It might be better to either have a second axis or have them on separate graphs.
+```
+
+
+
+
+
+
